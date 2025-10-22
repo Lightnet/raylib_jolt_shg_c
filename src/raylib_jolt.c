@@ -198,7 +198,9 @@ int main() {
     camera.up = (Vector3){ 0.0f, 1.0f, 0.0f };          // Camera up vector (rotation towards target)
     camera.fovy = 45.0f;                                // Camera field-of-view Y
     camera.projection = CAMERA_PERSPECTIVE;             // Camera mode type
+
 	Vector3 cubePosition = { 0.0f, 0.0f, 0.0f };
+	Vector3 spherePosition = { 0.0f, 0.0f, 0.0f };
  
 	int step = 0; 
 	// while (JPC_BodyInterface_IsActive(body_interface, sphere_id)) { 
@@ -210,9 +212,9 @@ int main() {
 			JPC_Vec3 velocity = JPC_BodyInterface_GetLinearVelocity(body_interface, sphere_id); 
 	
 			printf("Step %d: Position = (%f, %f, %f), Velocity = (%f, %f, %f)\n", step, position.x, position.y, position.z, velocity.x, velocity.y, velocity.z); 
-			cubePosition.x = position.x;
-			cubePosition.y = position.y;
-			cubePosition.z = position.z;
+			spherePosition.x = position.x;
+			spherePosition.y = position.y;
+			spherePosition.z = position.z;
 			JPC_PhysicsSystem_Update(physics_system, cDeltaTime, cCollisionSteps, temp_allocator, job_system);
 		}
 
@@ -222,8 +224,11 @@ int main() {
 
 			BeginMode3D(camera);
 
-                DrawCube(cubePosition, 2.0f, 2.0f, 2.0f, RED);
-                DrawCubeWires(cubePosition, 2.0f, 2.0f, 2.0f, MAROON);
+                // DrawCube(cubePosition, 2.0f, 2.0f, 2.0f, RED);
+                // DrawCubeWires(cubePosition, 2.0f, 2.0f, 2.0f, MAROON);
+				DrawSphere(spherePosition, 1.0f, RED);
+				DrawSphereWires(spherePosition, 1.1f, 8, 8, MAROON);
+
 
                 DrawGrid(10, 1.0f);
 
