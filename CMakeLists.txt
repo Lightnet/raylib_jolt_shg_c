@@ -26,26 +26,24 @@ FetchContent_MakeAvailable(raylib)
 #================================================
 # raygui
 #================================================
-FetchContent_Declare(
-    raygui
-    GIT_REPOSITORY https://github.com/raysan5/raygui.git
-    GIT_TAG 4.0
-    GIT_SHALLOW TRUE
-    USES_TERMINAL_DOWNLOAD TRUE
-)
-FetchContent_MakeAvailable(raygui)
-
+# FetchContent_Declare(
+#     raygui
+#     GIT_REPOSITORY https://github.com/raysan5/raygui.git
+#     GIT_TAG 4.0
+#     GIT_SHALLOW TRUE
+#     USES_TERMINAL_DOWNLOAD TRUE
+# )
+# FetchContent_MakeAvailable(raygui)
 #================================================
 # FLECS
 #================================================
-FetchContent_Declare(
-    flecs
-    GIT_REPOSITORY https://github.com/SanderMertens/flecs.git
-    GIT_TAG v4.1.1
-    GIT_SHALLOW TRUE
-)
-FetchContent_MakeAvailable(flecs)
-
+# FetchContent_Declare(
+#     flecs
+#     GIT_REPOSITORY https://github.com/SanderMertens/flecs.git
+#     GIT_TAG v4.1.1
+#     GIT_SHALLOW TRUE
+# )
+# FetchContent_MakeAvailable(flecs)
 #================================================
 # STB
 #================================================
@@ -58,8 +56,6 @@ FetchContent_MakeAvailable(flecs)
 #     USES_TERMINAL_DOWNLOAD TRUE
 # )
 # FetchContent_MakeAvailable(stb)
-
-
 #================================================
 # joltc
 #================================================
@@ -82,15 +78,11 @@ FetchContent_MakeAvailable(joltc)
 set(EXAMPLE_APP ON) #ON OFF bool
 if(${EXAMPLE_APP})
     message(STATUS "EXPORT APP")
-
     # add_definitions(-DJPC_ContactPointsCapacity=16) # If you choose a fixed size
-
-
     set(APP_NAME rl_physics)
     set(SRC_FILES
         
     )
-
     add_executable(${APP_NAME}
         # icon.rc
         # examples/c/raylib_flecs_models.c 
@@ -98,17 +90,15 @@ if(${EXAMPLE_APP})
         # src/main_jolt.c 
         src/raylib_jolt.c 
     )
-
     # Link libs for application
     target_link_libraries(${APP_NAME} PRIVATE 
         raylib                                          # raylib
         # custom_cimgui                                 # cimgui
         # lua                                             # lua
-        flecs                                           # flecs
+        # flecs                                           # flecs
         # cglm                                            # 
         joltc
     )
-
     # Include directories for the application
     target_include_directories(${APP_NAME} PUBLIC
         ${PROJECT_SOURCE_DIR}/include                       # include
@@ -119,10 +109,9 @@ if(${EXAMPLE_APP})
         # ${raylib_SOURCE_DIR}/src/external/glfw/include    # glfw
         # ${enet_SOURCE_DIR}/include                        # enet
         # ${stb_SOURCE_DIR}                                 # stb
-        ${raygui_SOURCE_DIR}/src                            # raygui
+        # ${raygui_SOURCE_DIR}/src                            # raygui
         # ${cglm_SOURCE_DIR}/include                        # clgm
         ${joltc_SOURCE_DIR}                                 # joltc
-
     )
 
     # Set compile definitions for the application
@@ -134,7 +123,6 @@ if(${EXAMPLE_APP})
         # CIMGUI_USE_OPENGL3=1                    # cimgui opengl 330
         # ENET_IMPLEMENTATION=1                   #enet
     )
-
     # Windows-specific settings
     if(WIN32)
         # ws2_32 # network
